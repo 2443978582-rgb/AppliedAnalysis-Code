@@ -40,8 +40,8 @@ lake exe cache get
 # 3. Build
 lake build --iofail
 
-# 4. Mechanical guards (from the AppliedAnalysisReview repository)
-bash scripts/source-guard.sh
+# 4. Mechanical guards (from the AppliedAnalysisReview repository, cloned next to this one)
+bash ../AppliedAnalysisReview/scripts/source-guard.sh AppliedAnalysis
 ```
 
 > `lake exe cache get` is the one step that cannot be skipped — without the Mathlib oleans nothing builds.

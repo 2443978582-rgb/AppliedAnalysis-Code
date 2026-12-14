@@ -37,9 +37,11 @@ If you believe the specification is wrong: **stop**, write it clearly in the PR 
 
 ```bash
 lake build --iofail
-bash scripts/source-guard.sh     # vendored from AppliedAnalysisReview
-bash scripts/pr-size-guard.sh    # vendored from AppliedAnalysisReview
+bash ../AppliedAnalysisReview/scripts/source-guard.sh AppliedAnalysis
+bash ../AppliedAnalysisReview/scripts/pr-size-guard.sh
 ```
+
+The two guards live in the `AppliedAnalysisReview` repository; clone it next to this one. They are never edited from this repository.
 
 Completion requires all three green. When reporting, paste the commands and an output summary; do not just say "done".
 

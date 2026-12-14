@@ -6,8 +6,8 @@
 ## Self-check
 
 - [ ] `lake build --iofail` passes
-- [ ] `bash scripts/source-guard.sh` passes
-- [ ] `bash scripts/pr-size-guard.sh` passes
+- [ ] `bash ../AppliedAnalysisReview/scripts/source-guard.sh AppliedAnalysis` passes
+- [ ] `bash ../AppliedAnalysisReview/scripts/pr-size-guard.sh` passes
 - [ ] `#print axioms` for every new public declaration contains only `propext`, `Classical.choice`, `Quot.sound`
 
 ## Statements
