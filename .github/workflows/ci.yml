@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Mathlib oleans
+        uses: actions/cache@v5
+        with:
+          path: |
+            .lake/packages/mathlib/.lake/build
+            ~/.cache/mathlib
+          key: mathlib-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+          restore-keys: mathlib-
+
+      - name: Get Mathlib cache
+        run: lake exe cache get
+
+      - name: Build
+        run: lake build --iofail
+
+  review:
+    uses: 2443978582-rgb/AppliedAnalysisReview/.github/workflows/review.yml@main
+    with:
+      target-dir: AppliedAnalysis
