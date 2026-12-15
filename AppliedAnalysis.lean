@@ -17,6 +17,8 @@ import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Convergence
 import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Continuity
 import AppliedAnalysis.LaplaceMethod.ElementaryIntegrals.Exponential
 import AppliedAnalysis.LaplaceMethod.ElementaryIntegrals.Power
+import AppliedAnalysis.LaplaceMethod.ElementaryIntegrals.ExponentialIntegral
+import AppliedAnalysis.DifferentialEquations.ODESolving.Uniqueness
 import AppliedAnalysis.AsymptoticExpansions.WatsonLemma.FirstOrder
 import AppliedAnalysis.AsymptoticExpansions.WatsonLemma.SecondOrder
 import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Interior
@@ -24,5 +26,8 @@ import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Boundary
 import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.HalfLine
 import AppliedAnalysis.AsymptoticExpansions.TaylorRemainder.BoundaryFirstOrder
 import AppliedAnalysis.AsymptoticExpansions.TaylorRemainder.BoundarySecondOrder
+import AppliedAnalysis.AsymptoticExpansions.TaylorRemainder.TaylorTheorem
 import AppliedAnalysis.AsymptoticExpansions.StirlingFormula.Stirling
 import AppliedAnalysis.AsymptoticExpansions.StirlingFormula.LogFactorial
+import AppliedAnalysis.SpecialFunctions.Legendre.Rodrigues
+import AppliedAnalysis.SpecialFunctions.Bessel.BesselJ
