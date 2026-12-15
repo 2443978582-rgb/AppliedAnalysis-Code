@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import AppliedAnalysis.LaplaceMethod.Defs
+import AppliedAnalysis.LaplaceTransform.Definition
 
 noncomputable section
 
@@ -9,7 +9,6 @@ namespace AppliedAnalysis.Laplace
 open MeasureTheory Filter Set
 open scoped Topology
 
-/-- If `f` is uniformly bounded, then the truncated Laplace transform converges to the integral over the infinite interval as the truncation upper bound `R → ∞`. -/
 theorem laplaceTrunc_tendsto_integral {f : ℝ → ℝ} {s M : ℝ}
     (hf : ∀ t, ‖f t‖ ≤ M) (hs : 0 < s) :
     Tendsto (fun R : ℝ => laplaceTrunc f s R) atTop
@@ -71,13 +70,5 @@ theorem laplaceTrunc_tendsto_integral {f : ℝ → ℝ} {s M : ℝ}
       exact intervalIntegral.integral_undef hnot
     have hev' : (fun R : ℝ => laplaceTrunc f s R) =ᶠ[atTop] (fun _ => (0 : ℝ)) := hev
     exact tendsto_const_nhds.congr' hev'.symm
-
-/-- For a fixed truncation upper bound `R`, the truncated Laplace transform is continuous in the parameter `s`. -/
-theorem laplaceTrunc_continuousOn {f : ℝ → ℝ} (hf : Continuous f) (R : ℝ) :
-    ContinuousOn (fun s : ℝ => laplaceTrunc f s R) Set.univ := by
-  have hcont : Continuous (fun s : ℝ => ∫ t in (0 : ℝ)..R, Real.exp (-(s * t)) * f t) :=
-    intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
-      (f := fun s t : ℝ => Real.exp (-(s * t)) * f t) (μ := volume) (by fun_prop) 0 R
-  simpa only [laplaceTrunc] using hcont.continuousOn
 
 end AppliedAnalysis.Laplace

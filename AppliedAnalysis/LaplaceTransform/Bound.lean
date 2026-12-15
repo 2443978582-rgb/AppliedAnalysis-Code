@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import AppliedAnalysis.LaplaceMethod.Defs
-import AppliedAnalysis.LaplaceMethod.Elementary
+import AppliedAnalysis.LaplaceTransform.Definition
+import AppliedAnalysis.ElementaryIntegrals.Exponential
 
 noncomputable section
 

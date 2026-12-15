@@ -8,15 +8,45 @@ Humans write only specifications ([AppliedAnalysisRoadmap](https://github.com/24
 
 ## Repository layout
 
+Every subfield is its own directory; the directory name is the subfield, and inside it files are
+split by theorem group. The trailing comment gives the roadmap item each file discharges.
+
 ```
-AppliedAnalysis/
-├── AppliedAnalysis.lean            # library root (imports only)
-├── AppliedAnalysis/                # ← the only area AI may write
-├── lakefile.toml           # build config (Mathlib pinned)
-├── lean-toolchain          # Lean version, must match Mathlib
-├── AGENTS.md               # AI behaviour contract
-└── .github/                # CI (build + review workflow from AppliedAnalysisReview)
+AppliedAnalysis-Code/
+├── AppliedAnalysis.lean              # library root (imports only)
+├── AppliedAnalysis/                  # ← the only area AI may write
+│   ├── LaplaceTransform/             # the Laplace transform itself
+│   │   ├── Definition.lean           # A1  laplaceTrunc and its basic values
+│   │   ├── Linearity.lean            # A2  additivity, non-negativity, monotonicity
+│   │   ├── Bound.lean                # A3  uniform bound on the truncated integral
+│   │   ├── Convergence.lean          # B1  convergence of the improper integral
+│   │   └── Continuity.lean           # B2  continuity in the parameter s
+│   ├── ElementaryIntegrals/          # closed-form integrals the method consumes
+│   │   ├── Exponential.lean          # A4  ∫₀^∞ exp(-s t) dt
+│   │   └── Power.lean                # A4  ∫₀^∞ t^n exp(-s t) dt
+│   ├── WatsonLemma/                  # Watson's lemma
+│   │   ├── FirstOrder.lean           # A5  first-order asymptotics
+│   │   └── SecondOrder.lean          # B3  second-order asymptotics
+│   ├── LaplaceMethod/                # the Laplace method itself
+│   │   ├── Interior.lean             # A6  leading term at an interior maximum
+│   │   └── Boundary.lean             # A7  leading term at a boundary maximum
+│   ├── GaussianAsymptotics/          # Gaussian-type asymptotics
+│   │   └── HalfLine.lean             # A8  asymptotic expansion of ∫₀^∞ exp(-λ t²) dt
+│   ├── RemainderEstimates/           # quantitative control of the remainder
+│   │   ├── BoundaryFirstOrder.lean   # B4  relative error at the boundary point
+│   │   └── BoundarySecondOrder.lean  # B5  second term at the boundary point
+│   └── Applications/                 # corollaries
+│       ├── Stirling.lean             # A9  Stirling's formula
+│       └── LogFactorial.lean         # A10 asymptotics of log n!
+├── lakefile.toml                     # build config (Mathlib pinned)
+├── lean-toolchain                    # Lean version, must match Mathlib
+├── AGENTS.md                         # AI behaviour contract
+└── .github/                          # CI (build + review workflow from AppliedAnalysisReview)
 ```
+
+The namespace is flat (`AppliedAnalysis.Laplace`) regardless of the directory: the directory tree
+organises reading, the namespace keeps names short. All files live in one `lean_lib`, so the
+subdirectories add no build cost.
 
 ## Relationship to the other repositories
 
@@ -59,4 +89,4 @@ bash ../AppliedAnalysisReview/scripts/source-guard.sh AppliedAnalysis
 | Item | Status |
 |------|--------|
 | Repository skeleton | buildable (Mathlib v4.33.1) |
-| Implemented modules | none yet — waiting for the first roadmap item |
+| Implemented modules | 16 files across 7 subfield directories; all 15 roadmap items A1–A10, B1–B5 discharged |
