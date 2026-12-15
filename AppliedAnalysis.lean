@@ -10,19 +10,19 @@ This file is the library root. As roadmap modules are implemented, add the corre
 `import` statements here. Only `import` lines may be added to this file.
 -/
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import AppliedAnalysis.LaplaceTransform.Definition
-import AppliedAnalysis.LaplaceTransform.Linearity
-import AppliedAnalysis.LaplaceTransform.Bound
-import AppliedAnalysis.LaplaceTransform.Convergence
-import AppliedAnalysis.LaplaceTransform.Continuity
-import AppliedAnalysis.ElementaryIntegrals.Exponential
-import AppliedAnalysis.ElementaryIntegrals.Power
-import AppliedAnalysis.WatsonLemma.FirstOrder
-import AppliedAnalysis.WatsonLemma.SecondOrder
-import AppliedAnalysis.LaplaceMethod.Interior
-import AppliedAnalysis.LaplaceMethod.Boundary
-import AppliedAnalysis.GaussianAsymptotics.HalfLine
-import AppliedAnalysis.RemainderEstimates.BoundaryFirstOrder
-import AppliedAnalysis.RemainderEstimates.BoundarySecondOrder
-import AppliedAnalysis.Applications.Stirling
-import AppliedAnalysis.Applications.LogFactorial
+import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Definition
+import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Linearity
+import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Bound
+import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Convergence
+import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Continuity
+import AppliedAnalysis.LaplaceMethod.ElementaryIntegrals.Exponential
+import AppliedAnalysis.LaplaceMethod.ElementaryIntegrals.Power
+import AppliedAnalysis.AsymptoticExpansions.WatsonLemma.FirstOrder
+import AppliedAnalysis.AsymptoticExpansions.WatsonLemma.SecondOrder
+import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Interior
+import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Boundary
+import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.HalfLine
+import AppliedAnalysis.AsymptoticExpansions.TaylorRemainder.BoundaryFirstOrder
+import AppliedAnalysis.AsymptoticExpansions.TaylorRemainder.BoundarySecondOrder
+import AppliedAnalysis.AsymptoticExpansions.StirlingFormula.Stirling
+import AppliedAnalysis.AsymptoticExpansions.StirlingFormula.LogFactorial

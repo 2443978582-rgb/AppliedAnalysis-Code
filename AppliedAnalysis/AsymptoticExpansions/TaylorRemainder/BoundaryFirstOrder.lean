@@ -6,7 +6,7 @@ import Mathlib.Analysis.Asymptotics.Lemmas
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import AppliedAnalysis.LaplaceMethod.Boundary
+import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Boundary
 
 noncomputable section
 

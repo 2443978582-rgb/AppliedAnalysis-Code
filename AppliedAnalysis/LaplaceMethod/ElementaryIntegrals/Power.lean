@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import AppliedAnalysis.LaplaceTransform.Definition
+import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Definition
 
 noncomputable section
 

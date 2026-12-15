@@ -1,5 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import AppliedAnalysis.LaplaceTransform.Definition
+import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Definition
 
 noncomputable section
 
