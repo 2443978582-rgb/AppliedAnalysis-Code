@@ -41,3 +41,6 @@ import AppliedAnalysis.DifferentialEquations.BoundaryLayer.Composite
 import AppliedAnalysis.LaplaceMethod.LargeDeviations.LaplaceFunctional
 import AppliedAnalysis.LaplaceMethod.LargeDeviations.Chernoff
 import AppliedAnalysis.LaplaceMethod.LargeDeviations.RateFunction
+import AppliedAnalysis.AsymptoticExpansions.GammaAsymptotics.LogGamma
+import AppliedAnalysis.AsymptoticExpansions.GammaAsymptotics.StirlingGamma
+import AppliedAnalysis.AsymptoticExpansions.GammaAsymptotics.Ratio
