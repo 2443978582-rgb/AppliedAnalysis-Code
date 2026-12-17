@@ -35,6 +35,6 @@ jobs:
         run: lake build --iofail
 
   review:
-    uses: 2443978582-rgb/AppliedAnalysisReview/.github/workflows/review.yml@main
+    uses: 2443978582-rgb/MathWorldReview/.github/workflows/review.yml@main
     with:
-      target-dir: AppliedAnalysis
+      target-dir: MathWorld

@@ -1,10 +1,10 @@
-# AppliedAnalysis
+# MathWorld
 
-Lean 4 formalization code for the AppliedAnalysis project — **the AI-written part** of a spec-driven collaboration workflow.
+Lean 4 formalization code for the MathWorld project — **the AI-written part** of a spec-driven collaboration workflow.
 
-> GitHub repository: `AppliedAnalysis-Code`. Lean package and namespace: `AppliedAnalysis`.
+> GitHub repository: `MathWorld-Code`. Lean package and namespace: `MathWorld`.
 
-Humans write only specifications ([AppliedAnalysisRoadmap](https://github.com/2443978582-rgb/AppliedAnalysisRoadmap)) and review rules; AI implements inside a narrow writable boundary; the Lean kernel is the final arbiter of correctness; mechanical guards and CI live in [AppliedAnalysisReview](https://github.com/2443978582-rgb/AppliedAnalysisReview).
+Humans write only specifications ([MathWorldRoadmap](https://github.com/2443978582-rgb/MathWorldRoadmap)) and review rules; AI implements inside a narrow writable boundary; the Lean kernel is the final arbiter of correctness; mechanical guards and CI live in [MathWorldReview](https://github.com/2443978582-rgb/MathWorldReview).
 
 ## Repository layout
 
@@ -13,9 +13,9 @@ is the subfield, and inside it files are split by theorem group. The trailing co
 roadmap item each file discharges.
 
 ```
-AppliedAnalysis-Code/
-├── AppliedAnalysis.lean              # library root (imports only)
-├── AppliedAnalysis/                  # ← the only area AI may write
+MathWorld-Code/
+├── MathWorld.lean              # library root (imports only)
+├── MathWorld/                  # ← the only area AI may write
 │   ├── LaplaceMethod/                        # area 1 — Laplace-type asymptotics
 │   │   ├── ElementaryIntegrals/              # subfield: closed-form integrals
 │   │   │   ├── Exponential.lean              # A4  ∫₀^∞ exp(-s t) dt
@@ -42,14 +42,14 @@ AppliedAnalysis-Code/
 ├── lakefile.toml                     # build config (Mathlib pinned)
 ├── lean-toolchain                    # Lean version, must match Mathlib
 ├── AGENTS.md                         # AI behaviour contract
-└── .github/                          # CI (build + review workflow from AppliedAnalysisReview)
+└── .github/                          # CI (build + review workflow from MathWorldReview)
 ```
 
 `DifferentialEquations/` (area 3) and `SpecialFunctions/` (area 4) are specified in the roadmap but
 have no code yet; their directories are created only when the first item of each is implemented —
 empty directories are deliberately not committed.
 
-The namespace is flat (`AppliedAnalysis.Laplace`) regardless of the directory: the directory tree
+The namespace is flat (`MathWorld.Laplace`) regardless of the directory: the directory tree
 organises reading, the namespace keeps names short. All files live in one `lean_lib`, so the
 subdirectories add no build cost.
 
@@ -57,11 +57,11 @@ subdirectories add no build cost.
 
 | Repository | Content | Owner |
 |------------|---------|-------|
-| `AppliedAnalysis-Code` (this one) | Lean 4 proof code | AI writes, human reviews |
-| `AppliedAnalysisRoadmap` | Markdown roadmap and target signatures | human |
-| `AppliedAnalysisReview` | guard scripts, CI configuration, review rubrics | infrastructure |
+| `MathWorld-Code` (this one) | Lean 4 proof code | AI writes, human reviews |
+| `MathWorldRoadmap` | Markdown roadmap and target signatures | human |
+| `MathWorldReview` | guard scripts, CI configuration, review rubrics | infrastructure |
 
-Dependency direction is one-way: `AppliedAnalysis-Code` reads the roadmap from `AppliedAnalysisRoadmap` (as a copy of the spec text, item by item) and runs checks from `AppliedAnalysisReview`. Neither of those repositories may depend on `AppliedAnalysis-Code`.
+Dependency direction is one-way: `MathWorld-Code` reads the roadmap from `MathWorldRoadmap` (as a copy of the spec text, item by item) and runs checks from `MathWorldReview`. Neither of those repositories may depend on `MathWorld-Code`.
 
 ## Quick start
 
@@ -75,8 +75,8 @@ lake exe cache get
 # 3. Build
 lake build --iofail
 
-# 4. Mechanical guards (from the AppliedAnalysisReview repository, cloned next to this one)
-bash ../AppliedAnalysisReview/scripts/source-guard.sh AppliedAnalysis
+# 4. Mechanical guards (from the MathWorldReview repository, cloned next to this one)
+bash ../MathWorldReview/scripts/source-guard.sh MathWorld
 ```
 
 > `lake exe cache get` is the one step that cannot be skipped — without the Mathlib oleans nothing builds.
@@ -85,9 +85,9 @@ bash ../AppliedAnalysisReview/scripts/source-guard.sh AppliedAnalysis
 
 ## Workflow
 
-1. **Human**: pin a deliverable in `AppliedAnalysisRoadmap/<Area>/README.md` and its authoritative signature in `Suggested.lean`.
-2. **AI**: implement one roadmap item at a time under `AppliedAnalysis/`, following `AGENTS.md`.
-3. **Review**: adversarial review per the rubrics in `AppliedAnalysisRoadmap/rubrics/`, plus the automated guards.
+1. **Human**: pin a deliverable in `MathWorldRoadmap/<Area>/README.md` and its authoritative signature in `Suggested.lean`.
+2. **AI**: implement one roadmap item at a time under `MathWorld/`, following `AGENTS.md`.
+3. **Review**: adversarial review per the rubrics in `MathWorldRoadmap/rubrics/`, plus the automated guards.
 
 ## Status
 
