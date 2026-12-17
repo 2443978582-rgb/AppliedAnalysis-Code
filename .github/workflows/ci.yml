@@ -37,4 +37,4 @@ jobs:
   review:
     uses: 2443978582-rgb/MathWorldReview/.github/workflows/review.yml@main
     with:
-      target-dir: MathWorld
+      target-dir: AppliedAnalysis

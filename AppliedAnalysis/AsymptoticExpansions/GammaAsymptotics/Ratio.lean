@@ -6,7 +6,7 @@
   logarithmic form of the error estimate `log_gamma_asymptotic` (GA2).  All auxiliary lemmas
   are `private`; the only public declaration is `gamma_ratio_asymptotic`.
 -/
-import MathWorld.AsymptoticExpansions.GammaAsymptotics.StirlingGamma
+import AppliedAnalysis.AsymptoticExpansions.GammaAsymptotics.StirlingGamma
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent

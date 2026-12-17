@@ -1,4 +1,4 @@
-import MathWorld.LaplaceMethod.LargeDeviations.LaplaceFunctional
+import AppliedAnalysis.LaplaceMethod.LargeDeviations.LaplaceFunctional
 import Mathlib.Data.ENNReal.Real
 
 noncomputable section

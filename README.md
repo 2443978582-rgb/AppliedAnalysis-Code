@@ -2,7 +2,7 @@
 
 Lean 4 formalization code for the MathWorld project — **the AI-written part** of a spec-driven collaboration workflow.
 
-> GitHub repository: `MathWorld-Code`. Lean package and namespace: `MathWorld`.
+> GitHub repository: `MathWorld-Code`. Lean package and namespace: `AppliedAnalysis`.
 
 Humans write only specifications ([MathWorldRoadmap](https://github.com/2443978582-rgb/MathWorldRoadmap)) and review rules; AI implements inside a narrow writable boundary; the Lean kernel is the final arbiter of correctness; mechanical guards and CI live in [MathWorldReview](https://github.com/2443978582-rgb/MathWorldReview).
 
@@ -14,8 +14,8 @@ roadmap item each file discharges.
 
 ```
 MathWorld-Code/
-├── MathWorld.lean              # library root (imports only)
-├── MathWorld/                  # ← the only area AI may write
+├── AppliedAnalysis.lean              # library root (imports only)
+├── AppliedAnalysis/                  # ← the only area AI may write
 │   ├── LaplaceMethod/                        # area 1 — Laplace-type asymptotics
 │   │   ├── ElementaryIntegrals/              # subfield: closed-form integrals
 │   │   │   ├── Exponential.lean              # A4  ∫₀^∞ exp(-s t) dt
@@ -86,7 +86,7 @@ bash ../MathWorldReview/scripts/source-guard.sh MathWorld
 ## Workflow
 
 1. **Human**: pin a deliverable in `MathWorldRoadmap/<Area>/README.md` and its authoritative signature in `Suggested.lean`.
-2. **AI**: implement one roadmap item at a time under `MathWorld/`, following `AGENTS.md`.
+2. **AI**: implement one roadmap item at a time under `AppliedAnalysis/`, following `AGENTS.md`.
 3. **Review**: adversarial review per the rubrics in `MathWorldRoadmap/rubrics/`, plus the automated guards.
 
 ## Status

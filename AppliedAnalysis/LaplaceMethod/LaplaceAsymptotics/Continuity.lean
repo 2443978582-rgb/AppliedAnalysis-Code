@@ -1,6 +1,6 @@
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import MathWorld.LaplaceMethod.LaplaceAsymptotics.Definition
+import AppliedAnalysis.LaplaceMethod.LaplaceAsymptotics.Definition
 
 noncomputable section
 

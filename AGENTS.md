@@ -10,8 +10,8 @@ You are the **implementer**, not the designer. The mathematical content is speci
 
 | Path | Permission |
 |------|------------|
-| `MathWorld/**/*.lean` | create / modify |
-| `MathWorld.lean` | may only add `import` lines |
+| `AppliedAnalysis/**/*.lean` | create / modify |
+| `AppliedAnalysis.lean` | may only add `import` lines |
 
 ## 3. Forbidden scope (read-only)
 

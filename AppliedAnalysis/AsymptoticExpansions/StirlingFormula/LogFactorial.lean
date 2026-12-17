@@ -1,5 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Stirling
-import MathWorld.AsymptoticExpansions.StirlingFormula.Stirling
+import AppliedAnalysis.AsymptoticExpansions.StirlingFormula.Stirling
 
 noncomputable section
 

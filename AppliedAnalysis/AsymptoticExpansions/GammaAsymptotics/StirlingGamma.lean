@@ -6,7 +6,7 @@
   elementary.  All auxiliary lemmas are `private`; the only public declaration is
   `gamma_stirling_equivalent`.
 -/
-import MathWorld.AsymptoticExpansions.GammaAsymptotics.LogGamma
+import AppliedAnalysis.AsymptoticExpansions.GammaAsymptotics.LogGamma
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent

@@ -1,4 +1,4 @@
-import MathWorld.DifferentialEquations.SingularPerturbation.Solution
+import AppliedAnalysis.DifferentialEquations.SingularPerturbation.Solution
 
 noncomputable section
 
