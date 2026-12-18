@@ -2,56 +2,64 @@
 
 Lean 4 formalization code for the MathWorld project — **the AI-written part** of a spec-driven collaboration workflow.
 
-> GitHub repository: `MathWorld-Code`. Lean package and namespace: `AppliedAnalysis`.
+> GitHub repository: `MathWorld-Code`. Lean library: `AppliedAnalysis`. Namespace: `MathWorld.Laplace`.
 
 Humans write only specifications ([MathWorldRoadmap](https://github.com/2443978582-rgb/MathWorldRoadmap)) and review rules; AI implements inside a narrow writable boundary; the Lean kernel is the final arbiter of correctness; mechanical guards and CI live in [MathWorldReview](https://github.com/2443978582-rgb/MathWorldReview).
 
 ## Repository layout
 
-Every subfield is its own directory, nested under exactly one of the four areas; the directory name
-is the subfield, and inside it files are split by theorem group. The trailing comment gives the
-roadmap item each file discharges.
+Every subfield is its own directory, nested under exactly one of the five areas; the directory name
+is the subfield, and inside it files are split by theorem group. Areas 1–4 live under
+`AppliedAnalysis/`, area 5 under `ProbabilityStatistics/`; both trees are writable for AI.
 
 ```
 MathWorld-Code/
 ├── AppliedAnalysis.lean              # library root (imports only)
-├── AppliedAnalysis/                  # ← the only area AI may write
+├── AppliedAnalysis/                  # ← areas 1–4
 │   ├── LaplaceMethod/                        # area 1 — Laplace-type asymptotics
 │   │   ├── ElementaryIntegrals/              # subfield: closed-form integrals
-│   │   │   ├── Exponential.lean              # A4  ∫₀^∞ exp(-s t) dt
-│   │   │   └── Power.lean                    # A11 ∫₀^∞ t^n exp(-s t) dt
-│   │   └── LaplaceAsymptotics/               # subfield: the Laplace method itself
-│   │       ├── Definition.lean               # A1  laplaceTrunc and its basic values
-│   │       ├── Linearity.lean                # A2  additivity, non-negativity, monotonicity
-│   │       ├── Bound.lean                    # A3  uniform bound on the truncated integral
-│   │       ├── Convergence.lean              # B1  convergence of the improper integral
-│   │       ├── Continuity.lean               # B2  continuity in the parameter s
-│   │       ├── Interior.lean                 # A6  leading term at an interior maximum
-│   │       ├── Boundary.lean                 # A7  leading term at a boundary maximum
-│   │       └── HalfLine.lean                 # A8  expansion of ∫₀^∞ exp(-λ t²) dt
-│   └── AsymptoticExpansions/                 # area 2 — general expansion machinery
-│       ├── TaylorRemainder/                  # subfield: Taylor remainder control
-│       │   ├── BoundaryFirstOrder.lean       # B4  relative error at the boundary point
-│       │   └── BoundarySecondOrder.lean      # B5  second term at the boundary point
-│       ├── WatsonLemma/                      # subfield: Watson's lemma
-│       │   ├── FirstOrder.lean               # A5  first-order asymptotics
-│       │   └── SecondOrder.lean              # B3  second-order asymptotics
-│       └── StirlingFormula/                  # subfield: Stirling and log n!
-│           ├── Stirling.lean                 # A9  Stirling's formula
-│           └── LogFactorial.lean             # A10 asymptotics of log n!
+│   │   │   ├── Exponential.lean
+│   │   │   ├── ExponentialIntegral.lean
+│   │   │   └── Power.lean
+│   │   ├── LaplaceAsymptotics/               # subfield: the Laplace method itself
+│   │   │   ├── Definition.lean  Linearity.lean  Bound.lean  Convergence.lean
+│   │   │   ├── Continuity.lean  Interior.lean   Boundary.lean  HalfLine.lean
+│   │   └── LargeDeviations/                  # subfield: Cramér / Chernoff theory
+│   │       ├── LaplaceFunctional.lean  Chernoff.lean  RateFunction.lean
+│   ├── AsymptoticExpansions/                 # area 2 — general expansion machinery
+│   │   ├── TaylorRemainder/                  # TaylorTheorem.lean, BoundaryFirstOrder.lean,
+│   │   │                                     # BoundarySecondOrder.lean
+│   │   ├── WatsonLemma/                      # FirstOrder.lean, SecondOrder.lean
+│   │   ├── StirlingFormula/                  # Stirling.lean, LogFactorial.lean
+│   │   └── GammaAsymptotics/                 # LogGamma.lean, Ratio.lean, StirlingGamma.lean
+│   ├── DifferentialEquations/                # area 3 — singular perturbations
+│   │   ├── ODESolving/                       # Uniqueness.lean
+│   │   ├── SingularPerturbation/             # Outer.lean, Inner.lean, Solution.lean
+│   │   └── BoundaryLayer/                    # LayerBound.lean, Composite.lean, BlowUp.lean
+│   └── SpecialFunctions/                     # area 4 — special functions
+│       ├── Bessel/                           # BesselJ.lean
+│       ├── Legendre/                         # Rodrigues.lean
+│       └── Hypergeometric/                   # RealSeries.lean
+├── ProbabilityStatistics/            # ← area 5 — probability & statistics
+│   ├── ProbabilitySpace/                     # RandomVariable.lean, DistributionFunction.lean,
+│   │                                         # Moment.lean
+│   ├── LimitTheorems/                        # StrongLaw.lean, CentralLimit.lean,
+│   │                                         # DeMoivreLaplace.lean
+│   └── StatisticalInference/                 # Estimation.lean, HypothesisTest.lean,
+│                                             # MaximumLikelihood.lean, Bayesian.lean
 ├── lakefile.toml                     # build config (Mathlib pinned)
 ├── lean-toolchain                    # Lean version, must match Mathlib
 ├── AGENTS.md                         # AI behaviour contract
 └── .github/                          # CI (build + review workflow from MathWorldReview)
 ```
 
-`DifferentialEquations/` (area 3) and `SpecialFunctions/` (area 4) are specified in the roadmap but
-have no code yet; their directories are created only when the first item of each is implemented —
-empty directories are deliberately not committed.
+Each file discharges one roadmap item; the item ↔ file mapping is recorded per area in
+`MathWorldRoadmap/<Area>/README.md`.
 
 The namespace is flat (`MathWorld.Laplace`) regardless of the directory: the directory tree
-organises reading, the namespace keeps names short. All files live in one `lean_lib`, so the
-subdirectories add no build cost.
+organises reading, the namespace keeps names short. All modules belong to the single `lean_lib`
+`AppliedAnalysis` — its `globs` cover `AppliedAnalysis.+` and `ProbabilityStatistics.+`, so the
+directories add no build cost.
 
 ## Relationship to the other repositories
 
@@ -76,7 +84,8 @@ lake exe cache get
 lake build --iofail
 
 # 4. Mechanical guards (from the MathWorldReview repository, cloned next to this one)
-bash ../MathWorldReview/scripts/source-guard.sh MathWorld
+bash ../MathWorldReview/scripts/source-guard.sh AppliedAnalysis ProbabilityStatistics
+bash ../MathWorldReview/scripts/pr-size-guard.sh
 ```
 
 > `lake exe cache get` is the one step that cannot be skipped — without the Mathlib oleans nothing builds.
@@ -86,7 +95,7 @@ bash ../MathWorldReview/scripts/source-guard.sh MathWorld
 ## Workflow
 
 1. **Human**: pin a deliverable in `MathWorldRoadmap/<Area>/README.md` and its authoritative signature in `Suggested.lean`.
-2. **AI**: implement one roadmap item at a time under `AppliedAnalysis/`, following `AGENTS.md`.
+2. **AI**: implement one roadmap item at a time under `AppliedAnalysis/` or `ProbabilityStatistics/`, following `AGENTS.md`.
 3. **Review**: adversarial review per the rubrics in `MathWorldRoadmap/rubrics/`, plus the automated guards.
 
 ## Status
@@ -94,6 +103,6 @@ bash ../MathWorldReview/scripts/source-guard.sh MathWorld
 | Item | Status |
 |------|--------|
 | Repository skeleton | buildable (Mathlib v4.33.1) |
-| Implemented modules | 16 files across 5 subfield directories in 2 of the 4 areas |
-| Roadmap items discharged | 16 of 43: `A1`–`A11` and `B1`–`B5` (one file per item) |
-| Specified, not implemented | `LaplaceMethod/LargeDeviations`, all of `AsymptoticExpansions/GammaAsymptotics`, all of `DifferentialEquations` (`ODESolving`, `SingularPerturbation`, `BoundaryLayer`), all of `SpecialFunctions` (`Bessel`, `Legendre`, `Hypergeometric`), plus `LaplaceMethod/ElementaryIntegrals` items `EI1`–`EI2` and `AsymptoticExpansions/TaylorRemainder` item `TR1` |
+| Implemented modules | 44 files: 34 under `AppliedAnalysis/`, 10 under `ProbabilityStatistics/` |
+| Areas with code | all 5 (`LaplaceMethod`, `AsymptoticExpansions`, `DifferentialEquations`, `SpecialFunctions`, `ProbabilityStatistics`) |
+| Item-level status | tracked per area in `MathWorldRoadmap/<Area>/README.md` |

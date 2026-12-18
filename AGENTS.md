@@ -11,6 +11,7 @@ You are the **implementer**, not the designer. The mathematical content is speci
 | Path | Permission |
 |------|------------|
 | `AppliedAnalysis/**/*.lean` | create / modify |
+| `ProbabilityStatistics/**/*.lean` | create / modify |
 | `AppliedAnalysis.lean` | may only add `import` lines |
 
 ## 3. Forbidden scope (read-only)
@@ -37,7 +38,7 @@ If you believe the specification is wrong: **stop**, write it clearly in the PR 
 
 ```bash
 lake build --iofail
-bash ../MathWorldReview/scripts/source-guard.sh MathWorld
+bash ../MathWorldReview/scripts/source-guard.sh AppliedAnalysis ProbabilityStatistics
 bash ../MathWorldReview/scripts/pr-size-guard.sh
 ```
 
