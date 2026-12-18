@@ -8,3 +8,4 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "AppliedAnalysis"
+globs = ["AppliedAnalysis", "AppliedAnalysis.+", "ProbabilityStatistics.+"]
